@@ -99,7 +99,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="theme-light bb-band bb-band-flat bb-band-blue" id="contribute" data-tone="light">
+        <section className="theme-light bb-band bb-band-flat bb-band-blue" id="contribute" data-tone="light" data-band="blue">
           <div className="wrap">
             <div className="bb-band-head">
               <h2>Contribute</h2>
