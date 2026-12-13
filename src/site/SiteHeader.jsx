@@ -3,7 +3,7 @@ import Wordmark from "./Wordmark.jsx";
 import ButtonIcon from "../ui/ButtonIcon.jsx";
 import { navSections, newTab, site, to } from "./site.js";
 
-// The navigation bar: the name, one menu per section of the site, Search and GitHub.
+// The navigation bar: the name, one menu per section of the site, and GitHub.
 //
 // The menus work as physlib.io's do: each label has a small list of its own that drops
 // from the bar directly under it, and the page behind is left alone. On a narrow screen
@@ -145,7 +145,6 @@ export default function SiteHeader() {
             </div>
           ))}
         </nav>
-        <a className="header-action header-search" href={to("/search")} onClick={close}>Search</a>
         <a className="header-action" href={site.github} onClick={close} {...newTab}>
           <ButtonIcon name="github" />
           GitHub

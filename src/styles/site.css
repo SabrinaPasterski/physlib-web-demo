@@ -25,16 +25,14 @@ html, body { background: var(--paper); }
 .bb-nav .wordmark { color: var(--nav-strong); transition: color var(--slow); }
 .bb-nav .wordmark-lib { color: var(--lib-blue); transition: color var(--slow); }
 .bb-nav[data-tone="light"] .wordmark-lib { color: color-mix(in srgb, var(--brand-blue) 75%, transparent); }
-/* Search and GitHub are the bar's two actions, as on physlib.io, set apart from the
-   menus: Search a filled pill, GitHub its mark and its name in an outlined one. */
-.bb-nav .header-action { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border: 1px solid var(--nav-edge); border-radius: var(--radius-pill); font-size: var(--text-lg); color: var(--nav-text); text-decoration: none; transition: color var(--slow), border-color var(--slow); }
+/* GitHub is the bar's one action, set apart from the menus: its mark and its name in
+   an outlined button, cornered like the site's other buttons. */
+.bb-nav .header-action { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border: 1px solid var(--nav-edge); border-radius: var(--radius-control); font-size: var(--text-lg); color: var(--nav-text); text-decoration: none; transition: color var(--slow), border-color var(--slow); }
 /* On a light band the bar's own hairline is too faint for a button's outline, so the
    pill takes a firmer edge and the menu's strong colour. */
 .bb-nav[data-tone="light"] .header-action { border-color: color-mix(in srgb, var(--ink) 32%, transparent); color: var(--nav-strong); }
 .bb-nav .header-action .button-icon { width: 1rem; height: 1rem; }
 .bb-nav .header-action:hover { border-color: var(--nav-strong); color: var(--nav-strong); }
-.bb-nav .header-search, .bb-nav[data-tone="light"] .header-search { margin-right: -1.75rem; border-color: transparent; background: var(--brand-blue); color: var(--white); }
-.bb-nav .header-search:hover { border-color: transparent; color: var(--white); opacity: 0.85; }
 
 /* The menus: the labels in the bar, each with a small list of its own that drops from
    the bar directly under it, as on physlib.io. The page behind is left as it is. */
@@ -45,9 +43,10 @@ html, body { background: var(--paper); }
 .site-nav-label.is-open { color: var(--nav-strong); }
 .site-nav-label svg { width: 0.75rem; height: 0.75rem; transition: transform var(--fast); }
 .site-nav-label.is-open svg { transform: rotate(180deg); }
-/* The list hangs from the bar's lower edge (the bar's padding below the label), with an
-   unseen strip over that gap so the pointer can cross it without leaving the menu. */
-.site-dropdown { position: absolute; top: calc(100% + 0.95rem); left: 0; z-index: 6; min-width: 12rem; padding: var(--space-1) 0; background: var(--panel-surface); border: 1px solid var(--panel-edge); border-top: 0; box-shadow: var(--shadow-lg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+/* The list hangs just under the bar's grey line (the bar's padding below the label, and
+   the line itself), so the line still runs unbroken across the bar while a list is open.
+   An unseen strip over that gap lets the pointer cross it without leaving the menu. */
+.site-dropdown { position: absolute; top: calc(100% + 0.95rem + 1px); left: 0; z-index: 6; min-width: 12rem; padding: var(--space-1) 0; background: var(--panel-surface); border: 1px solid var(--panel-edge); border-top: 0; box-shadow: var(--shadow-lg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .site-dropdown::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1rem; }
 .site-dropdown-head { padding: var(--space-2) var(--space-3) 0; font-size: var(--text-xs); color: var(--panel-quiet); }
 .site-dropdown-links a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-3); font-size: var(--text-lg); white-space: nowrap; color: var(--panel-text); text-decoration: none; }
@@ -121,8 +120,11 @@ html, body { background: var(--paper); }
 /* The footer. */
 .bb-foot { position: relative; z-index: 1; }
 .site-footer { display: block; max-width: var(--page); margin-inline: auto; padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) var(--space-6); border: 0; color: var(--muted); font-size: var(--text-md); }
-.site-footer-map { display: grid; grid-template-columns: 1.6fr repeat(7, 1fr); gap: 2.5rem var(--space-5); }
-.site-footer-map p { margin-top: 0.9rem; max-width: 15rem; }
+/* Every column is as wide as its longest line, so no link runs to a second line, and
+   the room left over is shared equally between the columns. */
+.site-footer-map { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: space-between; gap: 2.5rem 1rem; }
+.site-footer-map li, .site-footer-map h2, .site-footer-map h3 { white-space: nowrap; }
+.site-footer-map p { margin-top: 0.9rem; max-width: 11rem; }
 .site-footer-map h2 { font: var(--weight-medium) var(--text-md)/1.3 var(--sans); color: var(--chalk); }
 .site-footer-map ul { display: grid; gap: 0.55rem; margin-top: var(--space-4); }
 /* The name of a group within a section: brighter than the links under it, and set off
@@ -137,7 +139,7 @@ html, body { background: var(--paper); }
 .site-footer-note a { text-decoration: underline; text-underline-offset: 0.2em; }
 /* On a narrow screen the name and project links go across the top, and the sections flow
    down two columns under them, so a short section leaves no hole beside a long one. */
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .site-footer-map { display: block; columns: 2; column-gap: var(--space-6); }
   .site-footer-map > div { break-inside: avoid; padding-bottom: 2.25rem; }
   .site-footer-map > div:first-child { column-span: all; }
@@ -154,7 +156,7 @@ html, body { background: var(--paper); }
 .page-main { padding-block: 8.5rem calc(clamp(4rem, 8vw, 7rem) + var(--sheet)); min-height: calc(100svh + var(--sheet)); }
 .page > .bb-foot { margin-top: calc(-1 * var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0; }
 .page-narrow { max-width: 52rem; }
-.page-head h1 { font: var(--weight-regular) var(--title-xl)/1.04 var(--serif); letter-spacing: -0.022em; text-wrap: balance; }
+.page-head h1 { font: var(--weight-medium) var(--title-xl)/1.04 var(--serif); letter-spacing: -0.022em; text-wrap: balance; }
 .page-intro { margin-top: 1.25rem; font-size: var(--text-lead); line-height: 1.5; color: var(--muted); max-width: 42rem; }
 .page-intro a, .page-section-intro a { color: var(--accent); text-underline-offset: 0.2em; }
 /* A guide: a page that explains how to do something (see Guide.jsx). One surface, no
@@ -193,14 +195,14 @@ html, body { background: var(--paper); }
 }
 
 .page-section { margin-top: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: var(--space-9); }
-.page-section > h2 { font: var(--weight-regular) var(--title-md)/1.12 var(--serif); letter-spacing: var(--tracking-snug); }
+.page-section > h2 { font: var(--weight-medium) var(--title-md)/1.12 var(--serif); letter-spacing: var(--tracking-snug); }
 .page-section-intro { margin-top: var(--space-3); color: var(--muted); max-width: 42rem; }
 .page-section > * + * { margin-top: 1.25rem; }
 
 /* Running text. */
 .prose { max-width: 44rem; }
 .prose > * + * { margin-top: 1.1rem; }
-.prose h2 { margin-top: var(--space-7); font: var(--weight-regular) var(--title-md)/1.12 var(--serif); letter-spacing: var(--tracking-snug); scroll-margin-top: var(--space-9); }
+.prose h2 { margin-top: var(--space-7); font: var(--weight-medium) var(--title-md)/1.12 var(--serif); letter-spacing: var(--tracking-snug); scroll-margin-top: var(--space-9); }
 .prose h3 { margin-top: var(--space-6); font: var(--weight-semibold) var(--text-xl)/1.3 var(--sans); letter-spacing: var(--tracking-tight); scroll-margin-top: var(--space-9); }
 .prose p, .prose li { line-height: 1.65; }
 .prose a:not(.button) { color: var(--accent); text-underline-offset: 0.2em; }
@@ -224,7 +226,7 @@ html, body { background: var(--paper); }
 
 /* Buttons. */
 .buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.button { display: inline-flex; align-items: center; gap: var(--space-2); height: 2.75rem; padding-inline: 1.15rem; border: 1px solid transparent; border-radius: var(--radius-md); font-size: var(--text-lg); font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); text-decoration: none; transition: opacity var(--fast), background-color var(--fast); }
+.button { display: inline-flex; align-items: center; gap: var(--space-2); height: 2.75rem; padding-inline: 1.15rem; border: 1px solid transparent; border-radius: var(--radius-control); font-size: var(--text-lg); font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); text-decoration: none; transition: opacity var(--fast), background-color var(--fast); }
 .button-primary { background: var(--blue-strong); color: var(--white); }
 .button-primary:hover { opacity: 0.85; }
 .button-secondary { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); background: var(--white); }

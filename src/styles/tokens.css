@@ -53,9 +53,10 @@
   --wash-dark-3: rgb(233 237 242 / 0.22);
 
   /* ---- Type ------------------------------------------------------------------ */
-  --serif: "STIX Two Text", "STIX Two", "Times New Roman", serif;
-  /* Geist and Geist Mono are the faces physlib.io uses. */
+  /* Geist and Geist Mono are the faces physlib.io uses. Headings are set in Geist too:
+     --serif is kept as a name for the heading face, so the site reads as one family. */
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--sans);
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   /* Text sizes. --text-base is body text; the smaller steps are for labels, tables
      and captions, the larger for lead paragraphs. */
@@ -87,15 +88,17 @@
   --tracking-wide: 0.04em;
 
   /* ---- Shape ----------------------------------------------------------------- */
-  /* Corners: sm for tags and inline code, md for buttons, inputs and cards, lg and
-     xl for panels and dialogs, pill for round-ended buttons, sheet for the top
-     corners of a full-width band. A circle is border-radius: 50%. */
+  /* Corners: cards, panels, dialogs and the full-width bands are square (md, lg, xl
+     and sheet). Only small things keep a soft corner: sm for tags and inline code,
+     control for buttons and inputs, pill for round-ended buttons. A circle is
+     border-radius: 50%. */
   --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-control: 0.375rem;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
   --radius-pill: 999px;
-  --radius-sheet: clamp(1.5rem, 3vw, 2.75rem);
+  --radius-sheet: 0px;
   /* Shadows: sm lifts a control, md a menu or popover, lg a dialog. */
   --shadow-sm: 0 1px 2px rgb(11 20 32 / 0.12);
   --shadow-md: 0 12px 32px rgb(11 20 32 / 0.16);

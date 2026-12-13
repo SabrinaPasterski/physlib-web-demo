@@ -11,7 +11,7 @@ const middleware = (name, route) => ({ name, configureServer: (server) => void s
 // kept in the repository: they are written here, from the list in src/site/pages.js,
 // into the folder .pages (which git ignores) whenever the site is built or served.
 const shells = resolve(root, ".pages");
-const shell = ({ title, file, serif = true }) => `<!doctype html>
+const shell = ({ title, file }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -19,10 +19,7 @@ const shell = ({ title, file, serif = true }) => `<!doctype html>
     <title>${title}</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />${serif ? `
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" />` : ""}
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
