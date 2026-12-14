@@ -1,0 +1,91 @@
+# Builds the site and its API and uploads them to the physlib-web server (Hetzner Cloud,
+# Helsinki), which serves physlib.io. Runs on every push to main, when data.yml, docs.yml or
+# monthly.yml has saved new data, and on demand from the Actions tab.
+#
+# Before building, the generated data on the `data` branch is laid over pipeline/data and
+# imported (scripts/refresh-data.sh). If that branch cannot be read, the site is built from
+# the data already in src/data and public/data.
+#
+# The server side: the deploy key in DEPLOY_SSH_KEY can only run
+# /usr/local/bin/physlib-web-receive, which unpacks an upload into a new release folder
+# and switches to it ("deploy" for the site, "api" for server/api.mjs).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-physlib-web
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.repository_owner == 'justincasher' || github.repository_owner == 'physlib-community'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@9.15.9
+          pnpm install --frozen-lockfile
+
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: data
+          path: .data
+          persist-credentials: false
+
+      - name: Bring in the generated data
+        continue-on-error: true
+        run: |
+          scripts/refresh-data.sh .data
+          git status --short
+
+      - name: Test and build
+        run: |
+          set -euo pipefail
+          pnpm test:unit
+          pnpm build
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_SSH_KEY" && test -n "$DEPLOY_KNOWN_HOSTS" && test -n "$DEPLOY_HOST"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          printf 'Host server\n  HostName %s\n  User deploy\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n  ConnectTimeout 20\n' "$DEPLOY_HOST" > ~/.ssh/config
+
+      - name: Upload the site
+        run: tar -C dist -czf - . | ssh server "deploy $GITHUB_SHA"
+
+      - name: Upload the API
+        run: |
+          set -euo pipefail
+          tar -czf - server src/site src/features/tasks/findTasks.js src/features/tasks/taskSearch.js \
+            src/features/tasks/todo.js src/data/TODO.json src/data/TODOTags.json src/data/APIMap.json \
+            | ssh server "api $GITHUB_SHA"
+
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts ~/.ssh/config

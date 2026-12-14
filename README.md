@@ -34,6 +34,7 @@ camelCase (`findTasks.js`); a stylesheet is named for its page (`pr-tracker.css`
 
 ```sh
 pnpm install
+pnpm refresh-data   # optional: the newest generated data, from the data branch
 pnpm dev
 ```
 
@@ -84,17 +85,13 @@ A page's stylesheet uses these rather than writing a new colour, size or radius.
 value that is truly particular to one feature is declared once, as a variable at the
 top of that feature's stylesheet, with a comment saying what it is for.
 
-## Content from the Physlib website
+## Content and data
 
-The pages are being brought over from Kernel-Science/physlib-website. Its content data
-(news, maintainers, sponsors, references, monthly updates and so on) is imported into
-`src/data` as JSON:
-
-```sh
-pnpm import-data /path/to/physlib-website/web2
-```
-
-Run it again to refresh the content from a newer checkout.
+The content data (news, maintainers, sponsors, references, monthly updates and so on) is in
+`src/data` as JSON. The hand-written part is edited in `pipeline/data`; the rest is generated
+from the Physlib library by the workflows described in `pipeline/README.md`. `pnpm
+refresh-data` brings both in (it runs `scripts/import-data.mjs`, which can also import any
+folder laid out like `pipeline/`: `pnpm import-data <folder>`).
 
 ## Redline
 
@@ -110,9 +107,30 @@ pnpm redline http://localhost:5173
 
 ## Deployment
 
-`pnpm build` writes the site to `dist`, which is served by Cloudflare Pages. The site is
-static, with one exception: **the API documentation** (`/docs`) is read from physlib.io
-as it is asked for, and given this site's look, by `functions/docs/[[path]].js`.
+**physlib-web**, a Hetzner Cloud server in Helsinki, serves physlib.io: Caddy serves the
+built site and the API docs, and a small Node service answers the JSON API. Everything it
+serves is built by this repository's workflows from leanprover-community/physlib.
+
+- **The site** (`deploy.yml`): on every push to `main`, whenever new data is saved, and by
+  hand from the Actions tab. It takes the generated data from the `data` branch
+  (`scripts/refresh-data.sh`), tests, builds and uploads. The server switches to the new
+  version at once and keeps the last five.
+- **The API** (`server/api.mjs`): `/api/tasks` and `/api/api-map`, which the Physlib Arena
+  reads. `deploy.yml` uploads it and restarts it.
+- **The API documentation** (`docs.yml`, daily): builds `/docs` with doc-gen4, gives it the
+  site's frame (`scripts/style-docs.cjs`) and uploads it, with `/InformalGraph.html` and
+  `/Stats.html`. It also saves the Lean TODO list to the `data` branch.
+- **The data** (`data.yml` daily, `monthly.yml` monthly): the API maps, the Globe, growth,
+  references, the import graph and the monthly updates, saved to the `data` branch. See
+  `pipeline/README.md`; the hand-written content is in `pipeline/data`.
+
+`src/data`, `public/data`, `public/monthly-updates` and `public/my_graph.dot` hold a copy of
+that data for working locally; `pnpm refresh-data` updates them from the `data` branch.
+
+The workflows need the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` and
+`DEPLOY_HOST`. The deploy key can only run the server's receive command
+(`/usr/local/bin/physlib-web-receive`), which unpacks an upload and switches to it.
+`functions/` is what Cloudflare Pages ran for `/docs` before; the server does not use it.
 
 The Physlib Arena is to have a site of its own (arena.physlib.io), so its pages are no
 longer served here. Their code is still in `src/features/arena` and `build/arena.js`,
