@@ -7,8 +7,8 @@ import { site } from "../../site/site.js";
 // The notes say whom each project is for, in the words Joseph Tooby-Smith gave on Zulip.
 // Both live in one repository until they have sites of their own.
 const projects = [
-  { title: "PhyslibFrontier_meta", note: "Help form the best system (e.g. hooks, AI workflows, review systems) possible to create a library of physics with formalization at its heart at a large scale, with the use of answering questions in physics in a way which satisfies humans.", href: site.frontier, external: true },
-  { title: "Physlib-arena", note: "Use the PhyslibFrontier project to actually answer questions in physics and help guide the autoformalization process to push towards answering those questions.", href: `${site.frontier}/tree/main/Arena`, external: true },
+  { id: "frontier", title: "PhyslibFrontier_meta", note: "Help form the best system (e.g. hooks, AI workflows, review systems) possible to create a library of physics with formalization at its heart at a large scale, with the use of answering questions in physics in a way which satisfies humans.", href: site.frontier, external: true },
+  { id: "arena", title: "Physlib-arena", note: "Use the PhyslibFrontier project to actually answer questions in physics and help guide the autoformalization process to push towards answering those questions.", href: `${site.frontier}/tree/main/Arena`, external: true },
 ];
 
 export default function LabPage() {

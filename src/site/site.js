@@ -51,7 +51,7 @@ export const navSections = [
     // The names are short: the menu need not say Physlib each time.
     label: "Explore",
     items: [
-      { label: "Search", href: site.semanticSearch, external: true },
+      { label: "Search", href: to("/search") },
       { label: "Globe", href: to("/globe") },
       { label: "API Docs", href: site.docs },
       { label: "API Maps", href: to("/api-maps") },
@@ -91,11 +91,12 @@ export const navSections = [
   },
   {
     // Experimental community projects, kept apart from the library.
-    // They are listed on the Lab page (see site.frontier).
+    // The menu stays on this site: Frontier opens its entry on the Lab page, which
+    // links on to the project (see site.frontier).
     label: "Lab",
     items: [
       { label: "Overview", href: to("/lab") },
-      { label: "Frontier", href: site.frontier, external: true },
+      { label: "Frontier", href: to("/lab#frontier") },
     ],
   },
   {
