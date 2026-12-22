@@ -91,13 +91,13 @@ export const navSections = [
   },
   {
     // Experimental community projects, kept apart from the library.
-    // The menu stays on this site: each project opens its entry on the Lab page, which
-    // links on to the project itself (see site.frontier and site.arena).
+    // Frontier opens its entry on the Lab page, which links on to its repository (see
+    // site.frontier). The Arena has a site of its own, so its link goes straight there.
     label: "Lab",
     items: [
       { label: "Overview", href: to("/lab") },
       { label: "Frontier", href: to("/lab#frontier") },
-      { label: "Arena", href: to("/lab#arena") },
+      { label: "Arena", href: site.arena, external: true },
     ],
   },
   {
